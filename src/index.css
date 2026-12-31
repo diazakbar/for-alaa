@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Space Grotesk', monospace;
+    --font-hand: 'Caveat', cursive;
+  }
+
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #07070b;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Native <dialog> modern-web-guidance rules */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(5, 5, 10, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+/* Directional View Transitions progressive enhancement */
+@keyframes slide-to-left {
+  to {
+    transform: translateX(-24px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-right {
+  from {
+    transform: translateX(24px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-to-right {
+  to {
+    transform: translateX(24px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-24px) scale(0.98);
+    opacity: 0;
+  }
+}
+
+::view-transition-group(root) {
+  animation: 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html:active-view-transition-type(forward)::view-transition-old(story-stage) {
+  animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both slide-to-left;
+}
+html:active-view-transition-type(forward)::view-transition-new(story-stage) {
+  animation: 0.36s cubic-bezier(0.22, 1, 0.36, 1) both slide-from-right;
+}
+html:active-view-transition-type(backward)::view-transition-old(story-stage) {
+  animation: 0.32s cubic-bezier(0.22, 1, 0.36, 1) both slide-to-right;
+}
+html:active-view-transition-type(backward)::view-transition-new(story-stage) {
+  animation: 0.36s cubic-bezier(0.22, 1, 0.36, 1) both slide-from-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  html:active-view-transition-type(forward)::view-transition-old(story-stage),
+  html:active-view-transition-type(forward)::view-transition-new(story-stage),
+  html:active-view-transition-type(backward)::view-transition-old(story-stage),
+  html:active-view-transition-type(backward)::view-transition-new(story-stage) {
+    animation: none !important;
+  }
+}
+
+/* 3D Polaroid Card Flip (hardened for iOS Safari WebKit) */
+.perspective-1000 {
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(1px);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Subtle Film Grain Overlay */
+.bg-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Opt-in decorative persistent animations respecting prefers-reduced-motion */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-slow 5.5s ease-in-out infinite;
+  }
+}
+
+.animate-marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee-scroll 18s linear infinite;
+  }
+}
+
+.animate-pulse-glow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-glow 3.5s ease-in-out infinite;
+  }
+}
+
+/* Progressive enhancement CSS Scroll-Driven Animations */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-progress-grow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      transform-origin: 0 50%;
+      animation: scroll-progress-grow auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes card-scroll-entry {
+      from {
+        opacity: 0.35;
+        transform: translateY(28px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .wrapped-card-reveal {
+      animation: card-scroll-entry auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view(block);
+      animation-range: entry 5% cover 26%;
+    }
+  }
+}
+
+/* Custom sleek scrollbar inside cards/dialogs */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
